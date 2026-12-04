@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The OsmAnd endpoint is plain HTTP on port 5055. Cleartext is allowed for that host only. -->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">138.201.95.192</domain>
+    </domain-config>
+</network-security-config>

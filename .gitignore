@@ -1,0 +1,62 @@
+# Allowlist .gitignore — deny by default, explicitly allow what's known-good.
+# Anything not matched by an "allow" (!) rule below stays untracked, even new
+# file types nobody has added a rule for yet. When a new kind of file shows
+# up that legitimately belongs in the repo, add a rule for it here rather
+# than letting it slip in by omission.
+
+# --- 1. Block everything, then allow traversal into directories ---
+# Without the second line, git never even looks inside subfolders to check
+# the allow-rules below.
+*
+!*/
+
+# --- 2. Allowed source/config file types (any depth) ---
+!*.kt
+!*.kts
+!*.java
+!*.xml
+!*.pro
+!*.md
+!*.toml
+!*.properties
+!*.json
+!*.yml
+!*.yaml
+
+# Image/resource assets (Android drawables, app icons, etc.)
+!*.png
+!*.webp
+!*.jpg
+!*.jpeg
+!*.svg
+
+# --- 3. Allowed named files (no extension, or extension-less patterns) ---
+!.gitignore
+!LICENSE
+!gradlew
+!gradlew.bat
+!gradle-wrapper.jar
+
+# --- 4. Re-block generated, machine-specific, or sensitive paths ---
+# These come last on purpose — they override the broad allows above for
+# anything that lives inside them, even a .kt or .xml file that would
+# otherwise match an allow-rule in section 2.
+.gradle/
+**/build/
+.kotlin/
+out/
+.cxx/
+captures/
+.idea/
+*.iml
+
+# Never allowed, regardless of extension: local SDK paths, signing keys,
+# secrets. Intentionally no "!" rule exists for these anywhere above.
+local.properties
+*.keystore
+*.jks
+*.p8
+*.p12
+*.mobileprovision
+.env
+.env.*
